@@ -1,0 +1,4 @@
+lark-oapi>=1.0
+python-dotenv>=1.0
+langchain-openai>=0.1
+langchain-core>=0.1
