@@ -28,6 +28,12 @@ required = [
 for f in required:
     check((ROOT / f).exists(), f"存在 {f}")
 
+# README 引用的截图必须全部存在
+readme = (ROOT / "README.md").read_text(encoding="utf-8")
+imgs = sorted(set(re.findall(r"!\[[^\]]*\]\((docs/screenshots/[^)]+)\)", readme)))
+for img in imgs:
+    check((ROOT / img).is_file(), f"存在截图 {img}")
+
 for py in list(ROOT.glob("*.py")) + list((ROOT / "tests").glob("*.py")):
     try:
         ast.parse(py.read_text(encoding="utf-8"))
