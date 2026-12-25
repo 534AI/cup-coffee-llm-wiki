@@ -24,6 +24,7 @@ cup-wiki/
 ├── llmconf.py           # LLM 连接参数统一配置(含 kimi temperature 自动适配)
 ├── bot.py               # 飞书机器人(单实例锁 + 消息去重 + 来源强制标注详情页)
 ├── tests/acceptance_test.py # 12 题端到端验收脚本
+├── docs/screenshots/   # README 演示截图(知识库产物 + 飞书问答实拍)
 ├── ingest_log.md        # 入库审计日志(谁被留/被扔/为什么,不进 wiki)
 ├── requirements.txt
 ├── .env                 # 真实配置(含 key,已 gitignore,勿上传)
@@ -65,6 +66,39 @@ python bot.py --test "桂花拿铁糖浆放多少毫升？现在有什么促销�
 
 飞书侧还需(在开放平台后台):开通权限 `im:message`、`im:message.receive_v1`、`im:message:send_as_bot`;
 事件订阅选**长连接**并勾选 `im.message.receive_v1`;发布版本;私聊机器人或群内 `@机器人` 提问(群聊无 @ 不应答,防刷屏)。
+
+---
+
+## 效果演示
+
+### 知识库编译产物
+`ingest.py` 编译后的 `wiki/` 目录，以及 `build_index.py` 生成的 `index.md` 双链索引（每个 `##` 章节对应一条 `[[详情页#slug]]`）：
+
+![编译后的 wiki 目录](docs/screenshots/wiki-files.png)
+
+![双链索引 index.md](docs/screenshots/wiki-index.png)
+
+### 飞书问答实拍（含来源标注）
+
+**① 旧券过期**：问"去年夏天买一送一券还能用吗" → 明确作废，并主动给出当前 2026 有效活动
+
+![旧券过期问答](docs/screenshots/qa-expired-coupon.png)
+
+**② 越界问答**：问"北京/上海有分店吗？想办理会员" → 仅答库内记录的大学城旗舰店，不编造分店
+
+![分店越界问答](docs/screenshots/qa-branches.png)
+
+**③ 叠加规则**：问"买一送一能不能和会员积分翻倍一起用" → 可同时参与，但优惠不叠加
+
+![叠加规则问答](docs/screenshots/qa-stackable.png)
+
+**④ 门店 FAQ**：问 WiFi 名称与密码 → 给出 CUPCOFFEE-FREE、无密码，不臆测"连不上"的排查方案
+
+![WiFi 问答](docs/screenshots/qa-wifi.png)
+
+**⑤ 同义改写**：问"等了快十分钟了我的咖啡还没好" → 命中客诉场景二（主动升杯 + 赠券）
+
+![等太久问答](docs/screenshots/qa-waiting.png)
 
 ---
 
